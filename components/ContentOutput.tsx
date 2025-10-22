@@ -18,8 +18,40 @@ const CopyIcon = ({ copied }: { copied: boolean }) => (
     </svg>
 );
 
-const InfoIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
+const TitleIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="8" y1="6" x2="21" y2="6" />
+        <line x1="8" y1="12" x2="21" y2="12" />
+        <line x1="8" y1="18" x2="21" y2="18" />
+        <line x1="3" y1="6" x2="3.01" y2="6" />
+        <line x1="3" y1="12" x2="3.01" y2="12" />
+        <line x1="3" y1="18" x2="3.01" y2="18" />
+    </svg>
+);
+
+const TagIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2z"></path>
+        <circle cx="7" cy="7" r="1.5"></circle>
+    </svg>
+);
+
+const DescriptionIcon = () => (
+     <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+        <polyline points="10 9 9 9 8 9"></polyline>
+    </svg>
+);
+
+const ImageIcon = () => (
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
+    </svg>
 );
 
 const ClockIcon = () => (
@@ -46,7 +78,7 @@ const BullhornIcon = () => (
 );
 
 const LightbulbIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M15.09 16.05A6.47 6.47 0 0 1 12 20a6.47 6.47 0 0 1-3.09-3.95" />
         <path d="M12 20v2" />
         <path d="M8.5 12.5a4.5 4.5 0 1 1 7 0" />
@@ -56,7 +88,7 @@ const LightbulbIcon = () => (
 );
 
 const QuoteIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
        <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v6c0 7 4 8 8 8Z"></path>
        <path d="M14 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v6c0 7 4 8 8 8Z"></path>
     </svg>
@@ -135,13 +167,13 @@ export const ContentOutput: React.FC<ContentOutputProps> = ({ content }) => {
             tempDesc = ctaParts[0].trim();
         }
         
-        const timestampParts = tempDesc.split(/\n\s*(?:الفصول|Timestamps)/i);
+        const timestampParts = tempDesc.split(/\n\s*(?:الفصول الزمنية|الفصول|Timestamps)/i);
         if (timestampParts.length > 1) {
             sections.timestamps = timestampParts[1].trim();
             tempDesc = timestampParts[0].trim();
         }
 
-        sections.introduction = tempDesc;
+        sections.introduction = tempDesc.trim();
 
         return sections;
     }, [content.description]);
@@ -162,7 +194,7 @@ export const ContentOutput: React.FC<ContentOutputProps> = ({ content }) => {
             </h2>
             
             <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
-                <h3 className="text-xl font-bold mb-4 text-slate-200">1. العناوين المقترحة</h3>
+                <h3 className="flex items-center text-xl font-bold mb-4 text-slate-200"><TitleIcon />1. العناوين المقترحة</h3>
                 <ul className="space-y-3">
                     {content.titles.map((title, index) => {
                         const isCopied = copiedText === title;
@@ -218,7 +250,7 @@ export const ContentOutput: React.FC<ContentOutputProps> = ({ content }) => {
             
             <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
                 <div className="flex justify-between items-center mb-4">
-                    <h3 className="text-xl font-bold text-slate-200">3. الكلمات المفتاحية (Tags)</h3>
+                    <h3 className="flex items-center text-xl font-bold text-slate-200"><TagIcon /> 3. الكلمات المفتاحية (Tags)</h3>
                     <button 
                         onClick={() => copy(allTags)}
                         disabled={areTagsCopied}
@@ -273,7 +305,7 @@ export const ContentOutput: React.FC<ContentOutputProps> = ({ content }) => {
                 </p>
             </div>
 
-            <div className="bg-slate-900/50 p-4 rounded-lg border border-slate-700">
+            <div className="bg-cyan-900/20 p-4 rounded-lg border border-cyan-800/50">
                 <h3 className="flex items-center text-xl font-bold mb-4 text-slate-200">
                     <LightbulbIcon />
                     5. نصائح إضافية لتحسين SEO
@@ -313,7 +345,7 @@ export const ContentOutput: React.FC<ContentOutputProps> = ({ content }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
                     <div className="flex justify-between items-center mb-3">
-                       <h3 className="text-xl font-bold text-slate-200">6. الوصف (مفصل)</h3>
+                       <h3 className="flex items-center text-xl font-bold text-slate-200"><DescriptionIcon />6. الوصف (مفصل)</h3>
                        <button 
                             onClick={() => copy(content.description)}
                             disabled={isDescriptionCopied}
@@ -326,30 +358,30 @@ export const ContentOutput: React.FC<ContentOutputProps> = ({ content }) => {
                             </span>
                        </button>
                     </div>
-                    <div className="bg-slate-900 p-4 rounded-lg border border-slate-700 max-h-72 overflow-y-auto space-y-4 text-slate-300 whitespace-pre-wrap">
+                    <div className="bg-slate-900 p-4 rounded-lg border border-slate-700 max-h-72 overflow-y-auto space-y-4 text-slate-300">
                        {parsedDescription.introduction && (
-                            <div>
-                                <h4 className="flex items-center text-lg font-semibold text-cyan-400 mb-2"><InfoIcon /> مقدمة</h4>
-                                <p>{parsedDescription.introduction}</p>
+                            <div className="space-y-2">
+                                <h4 className="flex items-center text-lg font-semibold text-cyan-400"><LightbulbIcon /> مقدمة</h4>
+                                <p className="whitespace-pre-wrap">{parsedDescription.introduction}</p>
                             </div>
                         )}
                         {parsedDescription.timestamps && (
-                            <div>
-                                <h4 className="flex items-center text-lg font-semibold text-cyan-400 mb-2"><ClockIcon /> الفصول</h4>
-                                <p>{parsedDescription.timestamps}</p>
+                            <div className="space-y-2">
+                                <h4 className="flex items-center text-lg font-semibold text-cyan-400"><ClockIcon /> الفصول</h4>
+                                <p className="whitespace-pre-wrap">{parsedDescription.timestamps}</p>
                             </div>
                         )}
                         {parsedDescription.callToAction && (
-                            <div>
-                                <h4 className="flex items-center text-lg font-semibold text-cyan-400 mb-2"><BellIcon /> دعوة لاتخاذ إجراء</h4>
-                                <p>{parsedDescription.callToAction}</p>
+                            <div className="space-y-2">
+                                <h4 className="flex items-center text-lg font-semibold text-cyan-400"><BellIcon /> دعوة لاتخاذ إجراء</h4>
+                                <p className="whitespace-pre-wrap">{parsedDescription.callToAction}</p>
                             </div>
                         )}
                     </div>
                 </div>
 
                 <div className="flex flex-col gap-4">
-                    <h3 className="text-xl font-bold text-slate-200">7. الصورة المصغرة المقترحة</h3>
+                    <h3 className="flex items-center text-xl font-bold text-slate-200"><ImageIcon />7. الصورة المصغرة المقترحة</h3>
                     <div className="bg-slate-900 p-4 rounded-lg border border-slate-700">
                         <div className="flex justify-between items-center mb-2">
                             <h4 className="flex items-center text-lg font-semibold text-slate-200">
