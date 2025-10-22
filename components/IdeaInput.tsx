@@ -1,4 +1,5 @@
 import React from 'react';
+import type { AspectRatio } from '../types';
 
 interface IdeaInputProps {
   idea: string;
@@ -7,6 +8,8 @@ interface IdeaInputProps {
   isLoading: boolean;
   numTitles: number;
   setNumTitles: (num: number) => void;
+  aspectRatio: AspectRatio;
+  setAspectRatio: (ratio: AspectRatio) => void;
   hasGenerated: boolean;
 }
 
@@ -26,7 +29,9 @@ const RetryIcon = () => (
 );
 
 
-export const IdeaInput: React.FC<IdeaInputProps> = ({ idea, setIdea, onGenerate, isLoading, numTitles, setNumTitles, hasGenerated }) => {
+export const IdeaInput: React.FC<IdeaInputProps> = ({ idea, setIdea, onGenerate, isLoading, numTitles, setNumTitles, aspectRatio, setAspectRatio, hasGenerated }) => {
+  const aspectRatios: AspectRatio[] = ['16:9', '9:16', '4:3', '1:1'];
+
   return (
     <div className="bg-slate-800/50 border border-slate-700 rounded-xl p-6 shadow-lg backdrop-blur-sm">
       <label htmlFor="idea-input" className="block text-xl font-bold mb-3 text-cyan-400">
@@ -54,6 +59,27 @@ export const IdeaInput: React.FC<IdeaInputProps> = ({ idea, setIdea, onGenerate,
           disabled={isLoading}
           className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-cyan-500"
         />
+      </div>
+      <div className="mt-4">
+        <label className="block text-lg font-medium mb-3 text-slate-300">
+          أبعاد الصورة المصغرة
+        </label>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+          {aspectRatios.map((ratio) => (
+            <button
+              key={ratio}
+              onClick={() => setAspectRatio(ratio)}
+              disabled={isLoading}
+              className={`py-2 px-4 rounded-lg font-mono font-bold text-center transition-colors duration-300 disabled:cursor-not-allowed ${
+                aspectRatio === ratio
+                  ? 'bg-cyan-600 text-white ring-2 ring-cyan-400'
+                  : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
+              }`}
+            >
+              {ratio}
+            </button>
+          ))}
+        </div>
       </div>
       <div className="mt-6 flex w-full items-center gap-4">
         <button

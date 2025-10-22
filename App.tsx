@@ -5,11 +5,12 @@ import { ContentOutput } from './components/ContentOutput';
 import { LoadingSpinner } from './components/LoadingSpinner';
 import { Footer } from './components/Footer';
 import { generateYouTubeContent } from './services/geminiService';
-import type { YouTubeContent } from './types';
+import type { YouTubeContent, AspectRatio } from './types';
 
 const App: React.FC = () => {
   const [idea, setIdea] = useState<string>('');
   const [numTitles, setNumTitles] = useState<number>(5);
+  const [aspectRatio, setAspectRatio] = useState<AspectRatio>('16:9');
   const [generatedContent, setGeneratedContent] = useState<YouTubeContent | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -24,7 +25,7 @@ const App: React.FC = () => {
     setGeneratedContent(null);
 
     try {
-      const content = await generateYouTubeContent(idea, numTitles);
+      const content = await generateYouTubeContent(idea, numTitles, aspectRatio);
       setGeneratedContent(content);
     } catch (err) {
       console.error(err);
@@ -32,7 +33,7 @@ const App: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  }, [idea, numTitles]);
+  }, [idea, numTitles, aspectRatio]);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-between p-4 md:p-8 bg-slate-900">
@@ -46,6 +47,8 @@ const App: React.FC = () => {
             isLoading={isLoading}
             numTitles={numTitles}
             setNumTitles={setNumTitles}
+            aspectRatio={aspectRatio}
+            setAspectRatio={setAspectRatio}
             hasGenerated={generatedContent !== null}
           />
           {error && (
